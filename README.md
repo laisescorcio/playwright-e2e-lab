@@ -238,6 +238,26 @@ Official Playwright docs — [Playwright Inspector](https://playwright.dev/docs/
 
 ---
 
+## Screenshots and videos on failure
+
+In [playwright.config.js](playwright.config.js), these options go under `use`:
+
+```js
+screenshot: "only-on-failure",
+video: "retain-on-failure",
+```
+
+- **Screenshot** takes a picture of the page only when the test fails.
+- **Video** records every run but keeps only the recordings of failed runs.
+
+Open the failed test in the HTML report. Check the screenshot to see where the test ended, or watch the video to see what led to the failure.
+
+![Screenshot and video in the Playwright report for a failed test](images/screenshot-video-failure.png)
+
+Official Playwright docs — [Recording options](https://playwright.dev/docs/test-use-options#recording-options)
+
+---
+
 ## Debug a failed test with Trace Viewer
 
 ```bash
