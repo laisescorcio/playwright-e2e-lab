@@ -40,6 +40,16 @@ The click can succeed even if the login fails. In this assertion, `expect(page)`
 
 Official Playwright docs — [Auto-waiting](https://playwright.dev/docs/actionability) · [waitForTimeout()](https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · [Timeouts](https://playwright.dev/docs/test-timeouts)
 
+## Common test errors
+
+| Error message | What it means |
+| --- | --- |
+| `Timeout` | Time ran out before the expected action or result happened. |
+| `Strict mode violation` | The locator matched more than one element when the action required just one. |
+| `Expected` vs. `Received` | The value the test expected was different from the value Playwright found. |
+
+Official Playwright docs — [Timeouts](https://playwright.dev/docs/test-timeouts) · [Locator strictness](https://playwright.dev/docs/locators#strictness) · [Assertions](https://playwright.dev/docs/test-assertions)
+
 ## Group tests and share setup
 
 - `test.describe()` groups related tests under one name.

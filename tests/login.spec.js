@@ -14,6 +14,7 @@ test.describe("Login", () => {
     await expect(page.getByText("Sauce Labs Backpack")).toContainText(
       "Backpack",
     );
+    await expect(page.getByText("Sauce Labs Bike Light")).toBeVisible();
     await expect(page.getByRole("button", { name: "Add to cart" })).toHaveCount(
       6,
     );
