@@ -9,8 +9,8 @@ const usersList = [
   "visual_user",
 ];
 
-for (const users of usersList) {
-  test("login funciona", async ({ page }) => {
+for (const user of usersList) {
+  test(`login funciona ${user}`, async ({ page }) => {
     await page.goto("/");
 
     await page.getByTestId("username").fill(user);
