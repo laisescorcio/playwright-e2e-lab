@@ -96,6 +96,21 @@ await page.getByTestId("username").fill("standard_user");
 
 Official Playwright docs — [baseURL](https://playwright.dev/docs/api/class-testoptions#test-options-base-url) · [testIdAttribute](https://playwright.dev/docs/api/class-testoptions#test-options-test-id-attribute)
 
+## Use a .env file
+
+Store `SAUCE_USER` and `SAUCE_PASSWORD` in a local `.env` file at the project root. Add `.env` to `.gitignore` to keep credentials out of Git.
+
+Install `dotenv` with `npm install -D dotenv`. This project's [playwright.config.js](playwright.config.js) already loads the file.
+
+In your tests, replace hardcoded credentials with environment variables:
+
+```js
+await page.getByTestId("username").fill(process.env.SAUCE_USER);
+await page.getByTestId("password").fill(process.env.SAUCE_PASSWORD);
+```
+
+Official Playwright docs — [Environment variables](https://playwright.dev/docs/test-parameterize#env-files)
+
 ## Slow down browser actions
 
 In [playwright.config.js](playwright.config.js), the `use` section sets options for your tests. Inside it, `launchOptions` tells Playwright how to start the browser.
