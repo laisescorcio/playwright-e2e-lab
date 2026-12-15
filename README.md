@@ -65,6 +65,37 @@ Here, `beforeEach` runs twice. Each test starts on the login page.
 
 Official Playwright docs — [test.describe()](https://playwright.dev/docs/api/class-test#test-describe) · [test.beforeEach()](https://playwright.dev/docs/api/class-test#test-before-each)
 
+## Set the base URL and test ID attribute
+
+This project sets both options under `use` in [playwright.config.js](playwright.config.js).
+
+```js
+use: {
+  baseURL: "http://saucedemo.com/",
+  testIdAttribute: "data-test",
+},
+```
+
+### baseURL
+
+`baseURL` is the starting URL for relative paths in your tests. Use `/` to open the site's home page without repeating the full URL.
+
+```js
+await page.goto("/");
+```
+
+### testIdAttribute
+
+By default, `getByTestId()` looks for the HTML attribute `data-testid`. Some projects use a different name. SauceDemo uses `data-test`, so we set `testIdAttribute` to `"data-test"` for this project.
+
+Now you can find the field with `data-test="username"` by passing just `"username"`:
+
+```js
+await page.getByTestId("username").fill("standard_user");
+```
+
+Official Playwright docs — [baseURL](https://playwright.dev/docs/api/class-testoptions#test-options-base-url) · [testIdAttribute](https://playwright.dev/docs/api/class-testoptions#test-options-test-id-attribute)
+
 ## Slow down browser actions
 
 In [playwright.config.js](playwright.config.js), the `use` section sets options for your tests. Inside it, `launchOptions` tells Playwright how to start the browser.
