@@ -1,5 +1,7 @@
 # Playwright Notes
 
+For a quick reference, see the [Playwright Cheat Sheet (PDF)](images/playwright-cheat-sheet.pdf).
+
 ## Actions and assertions
 
 An action alone does not tell you if the result is correct. A good end-to-end test needs both **actions** and **assertions**.
@@ -9,6 +11,8 @@ An action alone does not tell you if the result is correct. A good end-to-end te
 - Use `fill()` to enter text or `click()` to click an element.
 - Use `expect()` to say what you want to check.
 - Use `toHaveURL()` to check that the page URL matches what you expect.
+
+Official Playwright docs — [Actions](https://playwright.dev/docs/input) · [Locators](https://playwright.dev/docs/locators) · [Assertions](https://playwright.dev/docs/test-assertions) · [toHaveURL()](https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-url)
 
 ### Login example
 
@@ -24,6 +28,10 @@ await expect(page).toHaveURL(/inventory/);
 
 The click can succeed even if the login fails. In this assertion, `expect(page)` selects the page to check, and `toHaveURL(/inventory/)` waits for its URL to contain `inventory`.
 
+> **Note:** By default, Playwright automatically retries assertions like `toHaveURL()`, `toBeVisible()`, and `toContainText()` for up to 5 seconds. As soon as the check passes, the test moves on. You don't need to repeat the check or add a delay yourself.
+>
+> Official Playwright docs — [Expect timeout](https://playwright.dev/docs/test-timeouts#expect-timeout) · [Auto-retrying assertions](https://playwright.dev/docs/test-assertions#auto-retrying-assertions)
+
 ## Slow down browser actions
 
 In [playwright.config.js](playwright.config.js), the `use` section sets options for your tests. Inside it, `launchOptions` tells Playwright how to start the browser.
@@ -36,6 +44,8 @@ use: {
 
 `slowMo: 700` adds a 700-millisecond delay to each browser action. This makes it easier to follow the steps when the browser is visible.
 
+Official Playwright docs — [slowMo](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-option-slow-mo)
+
 ## Run tests in UI Mode
 
 Run this command from the project folder:
@@ -44,6 +54,6 @@ Run this command from the project folder:
 npx playwright test --ui
 ```
 
-UI Mode lets you pick a test, run it, and inspect what happened at each step.
+[UI Mode](https://playwright.dev/docs/test-ui-mode) lets you pick a test, run it, and inspect what happened at each step.
 
 ![Playwright UI Mode](images/playwright-ui-mode.png)
