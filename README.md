@@ -83,6 +83,33 @@ Official Playwright docs — [test.describe()](https://playwright.dev/docs/api/c
 
 ---
 
+## Data-driven tests
+
+| Situation | What to do |
+| --- | --- |
+| Same steps, different data | Put the data in a list and use a `for...of` loop to create one test per item. |
+| Different steps | Write separate tests so each scenario is easy to follow. |
+
+Include the username in each test title so you can see which user failed in the report.
+
+```js
+const users = ["standard_user", "problem_user"];
+
+for (const user of users) {
+  test(`Login works for ${user}`, async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("username").fill(user);
+    await page.getByTestId("password").fill(process.env.SAUCE_PASSWORD);
+    await page.getByTestId("login-button").click();
+    await expect(page.getByTestId("title")).toHaveText("Products");
+  });
+}
+```
+
+Official Playwright docs — [Parameterized tests](https://playwright.dev/docs/test-parameterize#parameterized-tests)
+
+---
+
 ## Set the base URL and test ID attribute
 
 This project sets both options under `use` in [playwright.config.js](playwright.config.js).
