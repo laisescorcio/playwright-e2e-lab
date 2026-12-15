@@ -32,6 +32,14 @@ The click can succeed even if the login fails. In this assertion, `expect(page)`
 >
 > Official Playwright docs — [Expect timeout](https://playwright.dev/docs/test-timeouts#expect-timeout) · [Auto-retrying assertions](https://playwright.dev/docs/test-assertions#auto-retrying-assertions)
 
+### Auto-waiting and timeouts
+
+- Avoid `page.waitForTimeout(3000)`. It always waits 3 seconds, even if the button is ready sooner. If the button takes longer, the next step can still fail.
+- Let Playwright **auto-wait**. For example, `click()` waits only until the button is ready to click.
+- A **timeout** sets the maximum wait. If the app is consistently slow at one step, increase the timeout only for that action or assertion. Keep the default for the other steps.
+
+Official Playwright docs — [Auto-waiting](https://playwright.dev/docs/actionability) · [waitForTimeout()](https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · [Timeouts](https://playwright.dev/docs/test-timeouts)
+
 ## Slow down browser actions
 
 In [playwright.config.js](playwright.config.js), the `use` section sets options for your tests. Inside it, `launchOptions` tells Playwright how to start the browser.
