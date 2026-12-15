@@ -57,3 +57,21 @@ npx playwright test --ui
 [UI Mode](https://playwright.dev/docs/test-ui-mode) lets you pick a test, run it, and inspect what happened at each step.
 
 ![Playwright UI Mode](images/playwright-ui-mode.png)
+
+## Record a test with Codegen
+
+Codegen turns your browser actions into Playwright test code. To record a login on SauceDemo, run this command from the project folder:
+
+```bash
+npx playwright codegen https://www.saucedemo.com/
+```
+
+1. Log in using the browser window. Watch the Playwright Inspector generate code as you type and click.
+2. Use the toolbar to choose an assertion, then click the element you want to check.
+3. Stop recording, copy the code into a `.spec.js` file, and remove any accidental clicks.
+
+The [recorded login example](tests/codegen.spec.js) checks that the page title is visible and that a product name contains `Backpack`. It also shows how Codegen can capture repeated clicks.
+
+![Playwright Codegen recording example](images/codegen-example.png)
+
+Official Playwright docs — [Generate tests with the Playwright Inspector](https://playwright.dev/docs/codegen#generate-tests-with-the-playwright-inspector)
