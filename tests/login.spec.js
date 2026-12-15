@@ -1,14 +1,14 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Login", () => {
-  text.beforeEach(async ({ page }) => {
-    await page.goto("https://www.saucedemo.com/");
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
   });
 
   test("entra com usuário e senha", async ({ page }) => {
-    await page.getByPlaceholder("Username").fill("standard_user");
-    await page.getByPlaceholder("Password").fill("secret_sauce");
-    await page.getByRole("button", { name: "Login" }).click();
+    await page.getByTestId("username").fill("standard_user");
+    await page.getByTestId("password").fill("secret_sauce");
+    await page.getByTestId("login-button", { name: "Login" }).click();
     await expect(page).toHaveURL(/inventory/);
     await expect(page.getByText("Products")).toBeVisible();
     await expect(page.getByText("Sauce Labs Backpack")).toContainText(
@@ -20,9 +20,9 @@ test.describe("Login", () => {
   });
 
   test("mostra erro para usuário bloqueado", async ({ page }) => {
-    await page.getByPlaceholder("Username").fill("locked_out_user");
-    await page.getByPlaceholder("Password").fill("secret_sauce");
-    await page.getByRole("button", { name: "Login" }).click();
+    await page.getByTestId("username").fill("locked_out_user");
+    await page.getByTestId("password").fill("secret_sauce");
+    await page.getByTestId("login-button", { name: "Login" }).click();
     await expect(page.getByText("locked out")).toBeVisible();
   });
 });
