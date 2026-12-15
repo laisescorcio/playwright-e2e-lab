@@ -75,3 +75,15 @@ The [recorded login example](tests/codegen.spec.js) checks that the page title i
 ![Playwright Codegen recording example](images/codegen-example.png)
 
 Official Playwright docs — [Generate tests with the Playwright Inspector](https://playwright.dev/docs/codegen#generate-tests-with-the-playwright-inspector)
+
+### Pick Locator
+
+**Pick Locator** shows you how to find a page element in your test.
+
+1. In the Playwright Inspector, click **Record** to stop recording.
+2. Click **Pick Locator** and hover over an element in the browser to preview its locator.
+3. Click the element, then copy the locator from the Inspector into your test.
+
+For example, picking the Login button might give you `getByRole('button', { name: 'Login' })`. Add `.click()` to press it.
+
+Official Playwright docs — [Generating locators](https://playwright.dev/docs/codegen#generating-locators)
