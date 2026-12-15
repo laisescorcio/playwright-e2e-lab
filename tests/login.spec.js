@@ -6,8 +6,8 @@ test.describe("Login", () => {
   });
 
   test("entra com usuário e senha", async ({ page }) => {
-    await page.getByTestId("username").fill("standard_user");
-    await page.getByTestId("password").fill("secret_sauce");
+    await page.getByTestId("username").fill(process.env.SAUCE_USER);
+    await page.getByTestId("password").fill(process.env.SAUCE_PASSWORD);
     await page.getByTestId("login-button", { name: "Login" }).click();
     await expect(page).toHaveURL(/inventory/);
     await expect(page.getByText("Products")).toBeVisible();
@@ -21,7 +21,7 @@ test.describe("Login", () => {
 
   test("mostra erro para usuário bloqueado", async ({ page }) => {
     await page.getByTestId("username").fill("locked_out_user");
-    await page.getByTestId("password").fill("secret_sauce");
+    await page.getByTestId("password").fill(process.env.SAUCE_PASSWORD);
     await page.getByTestId("login-button", { name: "Login" }).click();
     await expect(page.getByText("locked out")).toBeVisible();
   });

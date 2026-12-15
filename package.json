@@ -18,6 +18,7 @@
   "homepage": "https://github.com/laisescorcio/playwright-e2e-lab#readme",
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10"
   }
 }
