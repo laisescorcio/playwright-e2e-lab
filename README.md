@@ -2,6 +2,8 @@
 
 For a quick reference, see the [Playwright Cheat Sheet (PDF)](images/playwright-cheat-sheet.pdf).
 
+---
+
 ## Actions and assertions
 
 An action alone does not tell you if the result is correct. A good end-to-end test needs both **actions** and **assertions**.
@@ -40,6 +42,8 @@ The click can succeed even if the login fails. In this assertion, `expect(page)`
 
 Official Playwright docs — [Auto-waiting](https://playwright.dev/docs/actionability) · [waitForTimeout()](https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · [Timeouts](https://playwright.dev/docs/test-timeouts)
 
+---
+
 ## Common test errors
 
 | Error message | What it means |
@@ -49,6 +53,8 @@ Official Playwright docs — [Auto-waiting](https://playwright.dev/docs/actionab
 | `Expected` vs. `Received` | The value the test expected was different from the value Playwright found. |
 
 Official Playwright docs — [Timeouts](https://playwright.dev/docs/test-timeouts) · [Locator strictness](https://playwright.dev/docs/locators#strictness) · [Assertions](https://playwright.dev/docs/test-assertions)
+
+---
 
 ## Group tests and share setup
 
@@ -74,6 +80,8 @@ test.describe("Login", () => {
 Here, `beforeEach` runs twice. Each test starts on the login page.
 
 Official Playwright docs — [test.describe()](https://playwright.dev/docs/api/class-test#test-describe) · [test.beforeEach()](https://playwright.dev/docs/api/class-test#test-before-each)
+
+---
 
 ## Set the base URL and test ID attribute
 
@@ -106,6 +114,8 @@ await page.getByTestId("username").fill("standard_user");
 
 Official Playwright docs — [baseURL](https://playwright.dev/docs/api/class-testoptions#test-options-base-url) · [testIdAttribute](https://playwright.dev/docs/api/class-testoptions#test-options-test-id-attribute)
 
+---
+
 ## Use a .env file
 
 Store `SAUCE_USER` and `SAUCE_PASSWORD` in a local `.env` file at the project root. Add `.env` to `.gitignore` to keep credentials out of Git.
@@ -121,6 +131,8 @@ await page.getByTestId("password").fill(process.env.SAUCE_PASSWORD);
 
 Official Playwright docs — [Environment variables](https://playwright.dev/docs/test-parameterize#env-files)
 
+---
+
 ## Slow down browser actions
 
 In [playwright.config.js](playwright.config.js), the `use` section sets options for your tests. Inside it, `launchOptions` tells Playwright how to start the browser.
@@ -134,6 +146,8 @@ use: {
 `slowMo: 700` adds a 700-millisecond delay to each browser action. This makes it easier to follow the steps when the browser is visible.
 
 Official Playwright docs — [slowMo](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-option-slow-mo)
+
+---
 
 ## Choose which tests to run
 
@@ -172,6 +186,8 @@ Here, `!!` converts the environment variable to a boolean. On your computer, `CI
 
 Official Playwright docs — [Command line](https://playwright.dev/docs/test-cli) · [Annotations](https://playwright.dev/docs/test-annotations) · [forbidOnly](https://playwright.dev/docs/api/class-testconfig#test-config-forbid-only)
 
+---
+
 ## Run tests in UI Mode
 
 Run this command from the project folder:
@@ -183,6 +199,28 @@ npx playwright test --ui
 [UI Mode](https://playwright.dev/docs/test-ui-mode) lets you pick a test, run it, and inspect what happened at each step.
 
 ![Playwright UI Mode](images/playwright-ui-mode.png)
+
+---
+
+## Debug a failed test with Trace Viewer
+
+```bash
+npx playwright test --trace on
+```
+
+`--trace on` records every test, even if it passes. A trace lets you review each step and see what the page looked like at the time.
+
+Open the HTML report with `npx playwright show-report` if it didn't open automatically. Select the failed test and click the thumbnail under **Traces**.
+
+![The Traces section highlighted in the failed test report](images/trace-on-1.png)
+
+In **Trace Viewer**, select the red step under **Actions** and check **Errors**. Here, the test expected `Mochila`, but the page showed `Sauce Labs Backpack`.
+
+![Trace Viewer showing the failed text check and the highlighted product name](images/trace-on-2.png)
+
+Official Playwright docs — [Trace Viewer](https://playwright.dev/docs/trace-viewer-intro)
+
+---
 
 ## Record a test with Codegen
 
