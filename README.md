@@ -202,6 +202,42 @@ npx playwright test --ui
 
 ---
 
+## Debug a test step by step
+
+| Situation | What to use |
+| --- | --- |
+| You're writing a new test | Use `--debug` to follow it from the start or `page.pause()` to stop at a specific point. |
+| A test failed and you're unsure why | Add `await page.pause();` just before the step you suspect. |
+| A test failed in GitHub Actions | Open the [trace](#debug-a-failed-test-with-trace-viewer) from the run's HTML report. |
+
+### Step Over
+
+```bash
+npx playwright test tests/login.spec.js --debug
+```
+
+In the Playwright Inspector, click **Step Over** to run one step and pause at the next. Watch what changes in the browser. Click **Resume** to continue.
+
+![Step Over in the Playwright Inspector](images/debug-stopover.png)
+
+### Pause at a specific step
+
+Run `npx playwright test tests/login.spec.js --headed` to open the browser. In this example, Playwright pauses after you click Login, so you can inspect the URL before the next check.
+
+```js
+await page.getByTestId("login-button").click();
+await page.pause();
+await expect(page).toHaveURL(/inventory/);
+```
+
+![Playwright paused during the login test](images/page-pause.png)
+
+> **Before you commit**, remove `await page.pause();`. In headed mode, the test waits for someone to click **Resume**. This can stall a GitHub Actions run if it uses headed mode. This project runs headless by default.
+
+Official Playwright docs — [Playwright Inspector](https://playwright.dev/docs/debug#playwright-inspector) · [page.pause()](https://playwright.dev/docs/api/class-page#page-pause)
+
+---
+
 ## Debug a failed test with Trace Viewer
 
 ```bash
@@ -218,7 +254,11 @@ In **Trace Viewer**, select the red step under **Actions** and check **Errors**.
 
 ![Trace Viewer showing the failed text check and the highlighted product name](images/trace-on-2.png)
 
-Official Playwright docs — [Trace Viewer](https://playwright.dev/docs/trace-viewer-intro)
+### Find a trace in GitHub Actions
+
+Open the workflow run and download `playwright-report` under **Artifacts**. Extract the ZIP, open the report and select the first retry of the failed test. This project records a trace on the first retry in CI.
+
+Official Playwright docs — [Trace Viewer](https://playwright.dev/docs/trace-viewer-intro) · [GitHub Actions reports](https://playwright.dev/docs/ci-intro)
 
 ---
 
