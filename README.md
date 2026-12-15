@@ -125,6 +125,43 @@ use: {
 
 Official Playwright docs — [slowMo](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-option-slow-mo)
 
+## Choose which tests to run
+
+| Situation | What to use |
+| --- | --- |
+| You're working only on login | `npx playwright test tests/login.spec.js` |
+| One test failed | Rerun it with a unique term from its title, e.g. `npx playwright test -g "bloqueado"`. |
+| You're debugging a test in the editor | Use `test.only()` and remove `.only` when you're done. |
+| A known bug is still open | Use `test.skip()` and include the reason or a link to the issue. |
+| Save time by running only in Chromium | `npx playwright test --project=chromium` |
+
+`-g` accepts a regular expression. `--project` takes a project name from [playwright.config.js](playwright.config.js). This project has three browser options: `chromium`, `firefox`, and `webkit`.
+
+You can combine filters to run just the blocked-user test in Chromium:
+
+```bash
+npx playwright test tests/login.spec.js -g "bloqueado" --project=chromium
+```
+
+### test.only() and test.skip()
+
+- Change `test()` to `test.only()` to run only the marked test. If you mark several tests, Playwright runs all of them.
+- Change `test()` to `test.skip()` to skip that test.
+
+> **Warning:** Remove `.only` when you finish debugging. Otherwise, the next run can pass even though the other tests never ran.
+
+### What does forbidOnly do?
+
+When `forbidOnly` is enabled, Playwright stops with an error if it finds `test.only()` or `test.describe.only()`. This helps catch a forgotten `.only` before an incomplete run looks successful.
+
+```js
+forbidOnly: !!process.env.CI,
+```
+
+Here, `!!` converts the environment variable to a boolean. On your computer, `CI` is usually unset, so you can use `.only` while debugging. In continuous integration (CI), the automated build usually sets `CI` to a non-empty value, so Playwright rejects `.only`.
+
+Official Playwright docs — [Command line](https://playwright.dev/docs/test-cli) · [Annotations](https://playwright.dev/docs/test-annotations) · [forbidOnly](https://playwright.dev/docs/api/class-testconfig#test-config-forbid-only)
+
 ## Run tests in UI Mode
 
 Run this command from the project folder:
