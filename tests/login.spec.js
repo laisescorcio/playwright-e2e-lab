@@ -1,8 +1,11 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Login", () => {
-  test("entra com usuário e senha", async ({ page }) => {
+  text.beforeEach(async ({ page }) => {
     await page.goto("https://www.saucedemo.com/");
+  });
+
+  test("entra com usuário e senha", async ({ page }) => {
     await page.getByPlaceholder("Username").fill("standard_user");
     await page.getByPlaceholder("Password").fill("secret_sauce");
     await page.getByRole("button", { name: "Login" }).click();
@@ -17,7 +20,6 @@ test.describe("Login", () => {
   });
 
   test("mostra erro para usuário bloqueado", async ({ page }) => {
-    await page.goto("https://www.saucedemo.com/");
     await page.getByPlaceholder("Username").fill("locked_out_user");
     await page.getByPlaceholder("Password").fill("secret_sauce");
     await page.getByRole("button", { name: "Login" }).click();

@@ -40,6 +40,31 @@ The click can succeed even if the login fails. In this assertion, `expect(page)`
 
 Official Playwright docs — [Auto-waiting](https://playwright.dev/docs/actionability) · [waitForTimeout()](https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · [Timeouts](https://playwright.dev/docs/test-timeouts)
 
+## Group tests and share setup
+
+- `test.describe()` groups related tests under one name.
+- Inside a group, `test.beforeEach()` runs a setup function before each test in that group.
+
+```js
+test.describe("Login", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("https://www.saucedemo.com/");
+  });
+
+  test("shows the username field", async ({ page }) => {
+    await expect(page.getByPlaceholder("Username")).toBeVisible();
+  });
+
+  test("shows the login button", async ({ page }) => {
+    await expect(page.getByRole("button", { name: "Login" })).toBeVisible();
+  });
+});
+```
+
+Here, `beforeEach` runs twice. Each test starts on the login page.
+
+Official Playwright docs — [test.describe()](https://playwright.dev/docs/api/class-test#test-describe) · [test.beforeEach()](https://playwright.dev/docs/api/class-test#test-before-each)
+
 ## Slow down browser actions
 
 In [playwright.config.js](playwright.config.js), the `use` section sets options for your tests. Inside it, `launchOptions` tells Playwright how to start the browser.
