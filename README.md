@@ -315,6 +315,24 @@ Official Playwright docs — [Command line](https://playwright.dev/docs/test-cli
 
 ---
 
+## Check for flaky tests with repeated runs
+
+A **flaky test** sometimes passes and sometimes fails without a code change. To check for this behavior, run the [slow login test](tests/level2/flaky.spec.js) several times on Chromium.
+
+```bash
+npx playwright test flaky.spec.js --project=chromium --repeat-each=10 --retries=2 --no-deps
+```
+
+- `--repeat-each=10` runs the test 10 times, even if every run passes.
+- `--retries=2` gives each failed run up to two extra attempts. It overrides the local retry setting for this command.
+- `--no-deps` skips the setup project because this test signs in with its own user.
+
+If one run fails on its first attempt and passes on retry, Playwright marks that run as **flaky**. If all three attempts fail, it marks the run as **failed**.
+
+The test waits up to 10 seconds for the first product to appear. That wait happens within a single attempt. A retry runs the whole test again, including login.
+
+---
+
 ## Run tests in UI Mode
 
 Run this command from the project folder:
