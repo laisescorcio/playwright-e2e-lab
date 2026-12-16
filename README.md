@@ -100,6 +100,28 @@ Official Playwright docs — [test.describe()](https://playwright.dev/docs/api/c
 
 ---
 
+## Break long tests into steps with `test.step()`
+
+Use `test.step()` to give each stage of a long test a descriptive name. These names appear in the HTML report, making it easier to see where a test failed.
+
+The [purchase test](tests/purchase.spec.js) has four steps. It adds a backpack to the cart, opens the cart, fills in the shipping details, and completes the purchase. Here are the first two steps.
+
+```js
+const products = new ProductsPage(page);
+
+await test.step("add the backpack to the cart", async () => {
+  await products.addToCart("sauce-labs-backpack");
+  await expect(products.cartBadge).toHaveText("1");
+});
+
+await test.step("open the cart", async () => {
+  await products.goToCart();
+  await expect(page.getByText("Sauce Labs Backpack")).toBeVisible();
+});
+```
+
+---
+
 ## Data-driven tests
 
 | Situation | What to do |
