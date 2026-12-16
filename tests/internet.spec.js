@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const site = "https://the-internet.herokuapp.com/";
+const site = "https://the-internet.herokuapp.com";
 
 test("checkbox and dropdown", async ({ page }) => {
   await page.goto(`${site}/checkboxes`);
@@ -64,4 +64,13 @@ test("drag and drop", async ({ page }) => {
   const boxB = page.locator("#column-b");
   await boxA.dragTo(boxB);
   await expect(page.locator("#column-a header")).toHaveText("B");
+});
+
+test("sortable data tables", async ({ page }) => {
+  await page.goto(`${site}/tables`);
+  const line = page
+    .locator("#table1")
+    .getByRole("row")
+    .filter({ hasText: "Conway" });
+  await expect(line.getByRole("cell").nth(3)).toHaveText("$50.00");
 });
