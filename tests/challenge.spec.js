@@ -52,5 +52,11 @@ test.describe("Challenges", () => {
         "$7.99",
       );
     });
+
+    test.only("challenge 5: logout ", async ({ page }) => {
+      await page.getByRole("button", { name: "Open Menu" }).click(); // or await page.locator("#react-burger-menu-btn").click();
+      await page.getByTestId("logout-sidebar-link").click();
+      await expect(page.getByText("username")).toBeVisible(); // or await expect(page.getByText("shopping-cart-badge")).toHaveCount(0)
+    });
   });
 });
