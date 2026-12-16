@@ -49,7 +49,7 @@ Official Playwright docs — [Auto-waiting](https://playwright.dev/docs/actionab
 
 A **Page Object** is a class that groups the locators and actions for a page or part of a page. It lets tests reuse common steps and keeps the details of how to interact with the UI in one place.
 
-For example, both the [login test](tests/login.spec.js) and the [purchase test](tests/purchase.spec.js) call `login.enter()`. If the Login button's test ID changes, you only need to update its locator in [LoginPage.js](pages/LoginPage.js).
+For example, the [login tests](tests/login.spec.js) call `login.enter()` for both successful and blocked login attempts. If the Login button's test ID changes, updating its locator in [LoginPage.js](pages/LoginPage.js) covers both scenarios.
 
 The purchase test also uses [ProductsPage](pages/ProductsPage.js) to add a backpack to the cart and [CheckoutPage](pages/CheckoutPage.js) to fill in the checkout form. The test itself checks the expected results.
 
@@ -100,6 +100,28 @@ Official Playwright docs — [test.describe()](https://playwright.dev/docs/api/c
 
 ---
 
+## Reuse authentication with the setup project
+
+In [playwright.config.js](playwright.config.js), each browser project declares `dependencies: ["setup"]`. Playwright runs [auth.setup.js](tests/auth.setup.js) first. It signs in, checks that the Products page appears, and saves the authenticated browser state to `playwright/.auth/user.json`.
+
+The dependency controls when setup runs. Each test file chooses whether to load the saved state.
+
+### When to reuse the saved state
+
+Use it when signing in is a prerequisite and you want to test what happens next. The [purchase test](tests/purchase.spec.js) loads the saved state with this line at the top of the file.
+
+```js
+test.use({ storageState: "playwright/.auth/user.json" });
+```
+
+The test can then open `/inventory.html` directly and focus on the cart and checkout.
+
+### When to sign in during the test
+
+Skip the saved state when the goal is to verify authentication itself. Start signed out, enter the credentials, submit the form, and check the result. The [login tests](tests/login.spec.js) verify that a valid user reaches the Products page and a blocked user sees an error.
+
+---
+
 ## Break long tests into steps with `test.step()`
 
 Use `test.step()` to give each stage of a long test a descriptive name. These names appear in the HTML report, making it easier to see where a test failed.
@@ -110,6 +132,7 @@ The [purchase test](tests/purchase.spec.js) has four steps. It adds a backpack t
 const products = new ProductsPage(page);
 
 await test.step("add the backpack to the cart", async () => {
+  await page.goto("/inventory.html");
   await products.addToCart("sauce-labs-backpack");
   await expect(products.cartBadge).toHaveText("1");
 });
