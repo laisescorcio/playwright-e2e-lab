@@ -18,11 +18,12 @@ Official Playwright docs — [Actions](https://playwright.dev/docs/input) · [Lo
 
 ### Login example
 
-From [the login test](tests/login.spec.js), after entering the username and password:
+The [login test](tests/login.spec.js) uses `LoginPage` to sign in and then checks the URL.
 
 ```js
-// Action: click the Login button.
-await page.getByRole("button", { name: "Login" }).click();
+// Action: fill in the credentials and click Login.
+const login = new LoginPage(page);
+await login.enter(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
 
 // Assertion: check that the URL contains "inventory".
 await expect(page).toHaveURL(/inventory/);
@@ -41,6 +42,22 @@ The click can succeed even if the login fails. In this assertion, `expect(page)`
 - A **timeout** sets the maximum wait. If the app is consistently slow at one step, increase the timeout only for that action or assertion. Keep the default for the other steps.
 
 Official Playwright docs — [Auto-waiting](https://playwright.dev/docs/actionability) · [waitForTimeout()](https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · [Timeouts](https://playwright.dev/docs/test-timeouts)
+
+---
+
+## Page Object Model (POM)
+
+A **Page Object** is a class that groups the locators and actions for a page or part of a page. It lets tests reuse common steps and keeps the details of how to interact with the UI in one place.
+
+For example, both the [login test](tests/login.spec.js) and the [purchase test](tests/purchase.spec.js) call `login.enter()`. If the Login button's test ID changes, you only need to update its locator in [LoginPage.js](pages/LoginPage.js).
+
+The purchase test also uses [ProductsPage](pages/ProductsPage.js) to add a backpack to the cart and [CheckoutPage](pages/CheckoutPage.js) to fill in the checkout form. The test itself checks the expected results.
+
+```js
+const products = new ProductsPage(page);
+await products.addToCart("sauce-labs-backpack");
+await expect(products.cartBadge).toHaveText("1");
+```
 
 ---
 
