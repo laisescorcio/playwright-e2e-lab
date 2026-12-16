@@ -1,0 +1,7 @@
+[
+  { "user": "standard_user", "result": "success" },
+  { "user": "problem_user", "result": "success" },
+  { "user": "performance_glitch_user", "result": "success" },
+  { "user": "error_user", "result": "success" },
+  { "user": "visual_user", "result": "success" }
+]
