@@ -11,7 +11,7 @@ export default defineConfig({
   ignoreSnapshots: !!process.env.CI,
   reporter: "html",
   use: {
-    baseURL: "http://saucedemo.com/",
+    baseURL: process.env.BASE_URL || "http://saucedemo.com/",
     testIdAttribute: "data-test",
     trace: "on-first-retry",
     launchOptions: { slowMo: 700 },
