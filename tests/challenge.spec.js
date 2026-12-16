@@ -40,7 +40,7 @@ test.describe("Challenges", () => {
       await products.goToCart();
       await expect(page.getByText("Sauce Labs Backpack")).toBeVisible();
       await page.getByTestId("remove-sauce-labs-backpack").click();
-      await expect(page.getByText("shopping-cart-badge")).not.toBeVisible();
+      await expect(page.getByText("shopping-cart-badge")).not.toBeVisible(); // or await expect(page.getByText("shopping-cart-badge")).toHaveCount(0)
     });
   });
 });
