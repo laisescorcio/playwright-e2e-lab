@@ -13,4 +13,14 @@ test.describe("Challenges", () => {
       "Epic sadface: Username and password do not match any user in this service",
     );
   });
+
+  test.only("challenge 2: empty login fields when Login Button is clicked ", async ({
+    page,
+  }) => {
+    const login = new LoginPage(page);
+    await login.enter("", ""); // or only page.getByTestId("login-button").click();
+    await expect(page.getByTestId("error")).toHaveText(
+      "Epic sadface: Username is required",
+    );
+  });
 });
