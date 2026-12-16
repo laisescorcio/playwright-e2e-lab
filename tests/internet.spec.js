@@ -15,3 +15,10 @@ test("checkbox and dropdown", async ({ page }) => {
   await list.selectOption("2");
   await expect(list).toHaveValue("2");
 });
+
+test("file upload", async ({ page }) => {
+  await page.goto(`${site}/upload`);
+  await page.locator("#file-upload").setInputFiles("files/example.txt");
+  await page.locator("#file-submit").click();
+  await expect(page.locator("#uploaded-files")).toContainText("example.txt");
+});
