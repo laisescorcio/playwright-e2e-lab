@@ -17,7 +17,7 @@ test("server down", async ({ page }) => {
   await expect(page.getByTestId("erro-carregar")).toBeVisible();
 });
 
-test.only("empty list", async ({ page }) => {
+test("empty list", async ({ page }) => {
   await page.route(api, (route) =>
     route.fulfill({
       status: 200,
