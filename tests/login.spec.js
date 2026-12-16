@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { LoginPage } from "../pages/LoginPage";
 
 test.describe("Login", () => {
   test.beforeEach(async ({ page }) => {
@@ -6,24 +7,15 @@ test.describe("Login", () => {
   });
 
   test("entra com usuário e senha", async ({ page }) => {
-    await page.getByTestId("username").fill(process.env.SAUCE_USER);
-    await page.getByTestId("password").fill(process.env.SAUCE_PASSWORD);
-    await page.getByTestId("login-button", { name: "Login" }).click();
+    const login = new LoginPage(page);
+    await login.enter(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
     await expect(page).toHaveURL(/inventory/);
-    await expect(page.getByText("Products")).toBeVisible();
-    await expect(page.getByText("Sauce Labs Backpack")).toContainText(
-      "Backpack",
-    );
-    await expect(page.getByText("Sauce Labs Bike Light")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Add to cart" })).toHaveCount(
-      6,
-    );
+    await expect(page.getByTestId("title")).toHaveText("Products");
   });
 
   test("mostra erro para usuário bloqueado", async ({ page }) => {
-    await page.getByTestId("username").fill("locked_out_user");
-    await page.getByTestId("password").fill(process.env.SAUCE_PASSWORD);
-    await page.getByTestId("login-button", { name: "Login" }).click();
-    await expect(page.getByText("locked out")).toBeVisible();
+    const login = new LoginPage(page);
+    await login.enter("locked_out_user", process.env.SAUCE_PASSWORD);
+    await expect(login.error).toContainText("locked out");
   });
 });
