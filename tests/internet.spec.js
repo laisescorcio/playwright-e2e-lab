@@ -48,3 +48,12 @@ test("iframe", async ({ page }) => {
   const editor = page.frameLocator("#mce_0_ifr");
   await expect(editor.locator("body")).toContainText("Your content goes here.");
 });
+
+test("hover", async ({ page }) => {
+  await page.goto(`${site}/hovers`);
+  const user = page.locator(".figure").first();
+  const name = user.getByText("name: user1");
+  await expect(name).not.toBeVisible();
+  await user.hover();
+  await expect(name).toBeVisible();
+});
