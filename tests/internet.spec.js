@@ -42,3 +42,9 @@ test("new window", async ({ page }) => {
   const title = newWindow.getByRole("heading", { name: "New Window" });
   await expect(title).toBeVisible();
 });
+
+test("iframe", async ({ page }) => {
+  await page.goto(`${site}/iframe`);
+  const editor = page.frameLocator("#mce_0_ifr");
+  await expect(editor.locator("body")).toContainText("Your content goes here.");
+});
