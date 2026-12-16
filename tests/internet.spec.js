@@ -57,3 +57,11 @@ test("hover", async ({ page }) => {
   await user.hover();
   await expect(name).toBeVisible();
 });
+
+test("drag and drop", async ({ page }) => {
+  await page.goto(`${site}/drag_and_drop`);
+  const boxA = page.locator("#column-a");
+  const boxB = page.locator("#column-b");
+  await boxA.dragTo(boxB);
+  await expect(page.locator("#column-a header")).toHaveText("B");
+});
