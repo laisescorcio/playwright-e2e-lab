@@ -22,3 +22,14 @@ test("file upload", async ({ page }) => {
   await page.locator("#file-submit").click();
   await expect(page.locator("#uploaded-files")).toContainText("example.txt");
 });
+
+test.only("browser alert", async ({ page }) => {
+  await page.goto(`${site}/javascript_alerts`);
+  page.on("dialog", async (dialog) => {
+    await dialog.accept();
+  });
+  await page.getByRole("button", { name: "Click for JS Alert" }).click();
+  await expect(page.locator("#result")).toHaveText(
+    "You successfully clicked an alert",
+  );
+});
