@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
+import { ProductsPage } from "../pages/ProductsPage";
 
 test.describe("Challenges", () => {
   test.beforeEach(async ({ page }) => {
@@ -14,7 +15,7 @@ test.describe("Challenges", () => {
     );
   });
 
-  test.only("challenge 2: empty login fields when Login Button is clicked ", async ({
+  test("challenge 2: empty login fields when Login Button is clicked ", async ({
     page,
   }) => {
     const login = new LoginPage(page);
@@ -22,5 +23,24 @@ test.describe("Challenges", () => {
     await expect(page.getByTestId("error")).toHaveText(
       "Epic sadface: Username is required",
     );
+  });
+
+  test.describe("logged user", () => {
+    test.use({ storageState: "playwright/.auth/user.json" });
+
+    test.beforeEach(async ({ page }) => {
+      await page.goto("/inventory.html");
+    });
+    test("challenge 3: add and remove the Backpack to cart ", async ({
+      page,
+    }) => {
+      const products = new ProductsPage(page);
+      await products.addToCart("sauce-labs-backpack");
+      await expect(products.cartBadge).toHaveText("1");
+      await products.goToCart();
+      await expect(page.getByText("Sauce Labs Backpack")).toBeVisible();
+      await page.getByTestId("remove-sauce-labs-backpack").click();
+      await expect(page.getByText("shopping-cart-badge")).not.toBeVisible();
+    });
   });
 });
