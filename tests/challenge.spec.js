@@ -31,6 +31,7 @@ test.describe("Challenges", () => {
     test.beforeEach(async ({ page }) => {
       await page.goto("/inventory.html");
     });
+
     test("challenge 3: add and remove the Backpack to cart ", async ({
       page,
     }) => {
@@ -41,6 +42,15 @@ test.describe("Challenges", () => {
       await expect(page.getByText("Sauce Labs Backpack")).toBeVisible();
       await page.getByTestId("remove-sauce-labs-backpack").click();
       await expect(page.getByText("shopping-cart-badge")).not.toBeVisible(); // or await expect(page.getByText("shopping-cart-badge")).toHaveCount(0)
+    });
+
+    test("challenge 4: order product from low price to high price ", async ({
+      page,
+    }) => {
+      await page.getByTestId("product-sort-container").selectOption("lohi");
+      await expect(page.getByTestId("inventory-item-price").first()).toHaveText(
+        "$7.99",
+      );
     });
   });
 });
