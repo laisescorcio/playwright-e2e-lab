@@ -23,7 +23,7 @@ test("file upload", async ({ page }) => {
   await expect(page.locator("#uploaded-files")).toContainText("example.txt");
 });
 
-test.only("browser alert", async ({ page }) => {
+test("browser alert", async ({ page }) => {
   await page.goto(`${site}/javascript_alerts`);
   page.on("dialog", async (dialog) => {
     await dialog.accept();
@@ -32,4 +32,13 @@ test.only("browser alert", async ({ page }) => {
   await expect(page.locator("#result")).toHaveText(
     "You successfully clicked an alert",
   );
+});
+
+test("new window", async ({ page }) => {
+  await page.goto(`${site}/windows`);
+  const promise = page.waitForEvent("popup");
+  await page.getByRole("link", { name: "Click here" }).click();
+  const newWindow = await promise;
+  const title = newWindow.getByRole("heading", { name: "New Window" });
+  await expect(title).toBeVisible();
 });
