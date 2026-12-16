@@ -256,6 +256,44 @@ You can combine filters to run just the blocked-user test in Chromium:
 npx playwright test tests/login.spec.js -g "bloqueado" --project=chromium
 ```
 
+### Filter tests with tags
+
+Use `@smoke` for a small set of fast tests that check whether essential features work. After a deployment, a CI pipeline can run these tests first to catch problems before starting the full suite.
+
+For example, the [login tests](tests/level2/tags.spec.js) mark the successful login with `@smoke`. If users cannot sign in, they cannot reach the catalog or complete a purchase. The blocked-user scenario stays in the full suite.
+
+```js
+import { test, expect } from "../../fixtures/pages";
+
+test("login works", { tag: "@smoke" }, async ({ page, loginPage }) => {
+  await page.goto("/");
+  await loginPage.enter(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
+  await expect(page).toHaveURL(/inventory/);
+});
+```
+
+Run the smoke tests on Chromium with `--grep`. Playwright also runs the project's setup dependency.
+
+```bash
+npx playwright test --project=chromium --grep "@smoke"
+```
+
+Use `--grep-invert` to exclude matching tests. If the smoke tests have already passed, run the remaining Chromium tests without repeating the scenarios tagged `@smoke`.
+
+```bash
+npx playwright test --project=chromium --grep-invert "@smoke"
+```
+
+In the login example, this includes the blocked-user test and excludes the successful login test. The setup dependency still runs.
+
+Teams choose their own tags. A test can belong to more than one group.
+
+| Tag | Purpose |
+| --- | --- |
+| `@smoke` | Quickly check essential flows such as signing in or adding an item to the cart. |
+| `@regression` | Check that existing features still work after a change. |
+| `@critical` | Identify scenarios where a failure would have a high business impact, such as checkout. |
+
 ### test.only() and test.skip()
 
 - Change `test()` to `test.only()` to run only the marked test. If you mark several tests, Playwright runs all of them.
